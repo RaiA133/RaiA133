@@ -1,1 +1,0 @@
-GitLab Contributions: 20
