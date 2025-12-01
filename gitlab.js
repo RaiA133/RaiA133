@@ -37,7 +37,6 @@ async function updateGitlabStats() {
 
     const newSection = `
 ${SECTION_START}
-## 🔥 GitLab Contribution Stats
 
 | Contribution Type | Count |
 |------------------|------:|
