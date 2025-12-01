@@ -1,0 +1,24 @@
+{
+  "name": "raia133",
+  "version": "1.0.0",
+  "description": "Github Profile",
+  "homepage": "https://github.com/RaiA133/RaiA133#readme",
+  "bugs": {
+    "url": "https://github.com/RaiA133/RaiA133/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaiA133/RaiA133.git"
+  },
+  "license": "ISC",
+  "author": "Raie Aswajjillah",
+  "type": "commonjs",
+  "main": "gitlab.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "node-fetch": "^3.3.2"
+  }
+}

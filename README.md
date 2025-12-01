@@ -17,3 +17,6 @@ I am an student at Nusantara Islamic University. My current spokesperson is Info
 [![](https://visitcount.itsvg.in/api?id=RaiA133&icon=1&color=9)](https://visitcount.itsvg.in)
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+
+### GitLab Contributions  
+![GitLab Stats](https://gitlab-contributions.vercel.app/api?username=YOUR_GITLAB_USERNAME)
