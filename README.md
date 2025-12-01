@@ -18,5 +18,22 @@ I am an student at Nusantara Islamic University. My current spokesperson is Info
 
 <!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
 
-### GitLab Contributions  
-![GitLab Stats](https://gitlab-contributions.vercel.app/api?username=YOUR_GITLAB_USERNAME)
+## 🦊 GitLab Contributions
+
+
+<!-- GITLAB_SECTION_START -->
+## 🔥 GitLab Contribution Stats
+
+| Contribution Type | Count |
+|------------------|------:|
+| Commits          | 15 |
+| MR Opened        | 3 |
+| MR Merged        | 4 |
+| Branch Created   | 3 |
+| Branch Deleted   | 4 |
+| Total Events     | 20 |
+
+_Last updated: 2025-12-01T02:44:58.764Z_
+<!-- GITLAB_SECTION_END -->
+
+

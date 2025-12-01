@@ -4,20 +4,23 @@ require("dotenv").config();
 const username = "raie";
 const token = process.env.GITLAB_TOKEN;
 
-fetch(`https://git.gits.id/api/v4/users?username=${username}`, {
-  headers: { "PRIVATE-TOKEN": token }
-})
-  .then(res => res.json())
-  .then(data => {
-    if (!data || data.length === 0) throw new Error("User not found");
-    const userId = data[0].id;
+const SECTION_START = "<!-- GITLAB_SECTION_START -->";
+const SECTION_END = "<!-- GITLAB_SECTION_END -->";
 
-    return fetch(`https://git.gits.id/api/v4/users/${userId}/events`, {
+async function updateGitlabStats() {
+  try {
+    const userRes = await fetch(`https://git.gits.id/api/v4/users?username=${username}`, {
       headers: { "PRIVATE-TOKEN": token }
     });
-  })
-  .then(res => res.json())
-  .then(events => {
+    const users = await userRes.json();
+    if (!users.length) throw new Error("User not found");
+    const userId = users[0].id;
+
+    const eventsRes = await fetch(`https://git.gits.id/api/v4/users/${userId}/events`, {
+      headers: { "PRIVATE-TOKEN": token }
+    });
+    const events = await eventsRes.json();
+
     let commits = 0;
     let mrsOpened = 0;
     let mrsMerged = 0;
@@ -25,24 +28,15 @@ fetch(`https://git.gits.id/api/v4/users?username=${username}`, {
     let branchesDeleted = 0;
 
     events.forEach(e => {
-      if (e.action_name.includes("pushed") && e.push_data?.commit_count) {
-        commits += e.push_data.commit_count;
-      }
-      if (e.action_name === "opened" && e.target_type === "MergeRequest") {
-        mrsOpened++;
-      }
-      if (e.action_name === "accepted" && e.target_type === "MergeRequest") {
-        mrsMerged++;
-      }
-      if (e.action_name === "pushed new") {
-        branchesCreated++;
-      }
-      if (e.action_name === "deleted") {
-        branchesDeleted++;
-      }
+      if (e.action_name.includes("pushed") && e.push_data?.commit_count) commits += e.push_data.commit_count;
+      if (e.action_name === "opened" && e.target_type === "MergeRequest") mrsOpened++;
+      if (e.action_name === "accepted" && e.target_type === "MergeRequest") mrsMerged++;
+      if (e.action_name === "pushed new") branchesCreated++;
+      if (e.action_name === "deleted") branchesDeleted++;
     });
 
-    const markdown = `
+    const newSection = `
+${SECTION_START}
 ## 🔥 GitLab Contribution Stats
 
 | Contribution Type | Count |
@@ -55,9 +49,21 @@ fetch(`https://git.gits.id/api/v4/users?username=${username}`, {
 | Total Events     | ${events.length} |
 
 _Last updated: ${new Date().toISOString()}_
+${SECTION_END}
 `;
 
-    fs.writeFileSync("GITLAB.md", markdown);
-    console.log("README updated!");
-  })
-  .catch(err => console.error(err));
+    let readme = fs.readFileSync("README.md", "utf8");
+
+    const regex = new RegExp(`${SECTION_START}[\\s\\S]*?${SECTION_END}`, "gm");
+    readme = readme.replace(regex, newSection);
+
+    fs.writeFileSync("README.md", readme, "utf8");
+
+    console.log("README GitLab section updated!");
+  } catch (err) {
+    console.error(err);
+    process.exit(1);
+  }
+}
+
+updateGitlabStats();
